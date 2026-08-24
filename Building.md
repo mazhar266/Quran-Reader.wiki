@@ -63,3 +63,22 @@ so the icon would lose its shape and read as a plain filled tile.
 sets the GTK window icon from the copy CMake installs at `data/icon.png`. For
 a dock entry, install `linux/packaging/quran-reader.desktop` and the icon into
 the hicolor theme.
+
+## Releasing
+
+Pushing a version tag runs `.github/workflows/release.yml`:
+
+```sh
+git tag v1.2.0 && git push origin v1.2.0
+```
+
+The workflow checks out the public QQ-Lang repo, builds libqql for Linux and
+Android with `scripts/build-native.sh`, runs `flutter analyze` + tests, then
+attaches to the tag's GitHub Release:
+
+- split-per-ABI APKs (`arm64-v8a` covers almost every current phone)
+- a Linux x86-64 tarball
+
+The version number comes from the tag, not pubspec. APKs are signed with the
+debug key until a release signing config is added, so Android may warn about
+an unknown developer on install.
