@@ -1,9 +1,19 @@
 # Paper Mushaf Design
 
 The app is themed to read like a printed mushaf: cream paper, sepia ink, and
-antique-gold tooling, with a warm "night paper" dark scheme rather than
-blue-grey. The palette and both `ThemeData`s live in
-`lib/src/mushaf/mushaf_theme.dart` (`MushafColors` + `mushafTheme`).
+antique-gold tooling. There are three themes — daylight paper, a warm "night
+paper" dark scheme rather than blue-grey, and a true-black **OLED** variant
+that saves power because black pixels are unlit. The palette and all three
+`ThemeData`s live in `lib/src/mushaf/mushaf_theme.dart`.
+
+The theme choice is an `AppTheme` (system / light / dark / OLED), not
+Flutter's `ThemeMode`, which has no fourth value; `materialThemeMode` maps
+OLED onto `ThemeMode.dark` and `MaterialApp.darkTheme` becomes the OLED theme.
+
+Widgets never read the palette directly — they read the `ColorScheme` roles
+the themes fill (gold is `primary`, ink `onSurface`, the page tint
+`surfaceContainerHighest`, hairlines `dividerColor`), so a new theme only has
+to exist in that one file to take effect everywhere.
 
 ## The page frame
 
