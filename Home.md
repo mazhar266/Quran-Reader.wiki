@@ -4,7 +4,7 @@ A Flutter app for reading the Quran, built on [QQ-Lang](https://github.com/mazha
 Every ayah on screen comes from a QQL query (`Q:<surah>`) resolved by a native
 Rust library over FFI — the app holds no scripture of its own.
 
-- Application ID / namespace: `quran.mazhar.fi`
+- Application ID / namespace: `fi.mazhar.quran.reader`
 - License: GPL-3.0-or-later
 - Bundled text: Tanzil Quran Text (Uthmani, v1.1), CC BY 3.0
 
