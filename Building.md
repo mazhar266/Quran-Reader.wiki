@@ -72,9 +72,8 @@ Pushing a version tag runs `.github/workflows/release.yml`:
 git tag v1.2.0 && git push origin v1.2.0
 ```
 
-The workflow checks out the public QQ-Lang repo, builds libqql for Linux and
-Android with `scripts/build-native.sh`, runs `flutter analyze` + tests, then
-attaches to the tag's GitHub Release:
+The workflow uses the vendored prebuilt libqql binaries (no Rust toolchain in
+CI), runs `flutter analyze` + tests, then attaches to the tag's GitHub Release:
 
 - split-per-ABI APKs (`arm64-v8a` covers almost every current phone)
 - a Linux x86-64 tarball
