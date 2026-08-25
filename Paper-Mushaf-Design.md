@@ -36,4 +36,18 @@ The same double-rule and corner-diamond motif decorates:
 
 English translations are set in the platform's generic serif (no bundled Latin
 font); Arabic stays in the reader's chosen Quranic face. Normal-mode ayah
-separators are short centred hairlines, not full-width dividers.
+separators are full-width hairlines, like the ruled lines of a paper page.
+
+## Khata rules
+
+Reading mode draws a hairline under **every line** of the running paragraph,
+khata (exercise-book) style. The rule positions are not computed from the font
+size: they are read off a mirrored `TextPainter` layout of the same paragraph
+(RenderParagraph does not expose line metrics), because a line holding an ayah
+medallion is set in `UthmanicHafs` and can sit taller than the text face. The
+read is scheduled after layout via a `LayoutBuilder`, so width, font and size
+changes re-measure.
+
+The surah heading scrolls with the text in both modes (it is item 0 of the
+normal-mode list, and sits above the paragraph in reading mode); in reading
+mode its measured height joins the paragraph-offset math as `_headingExtent`.
